@@ -41,6 +41,10 @@ main{display:grid;grid-template-columns:minmax(260px,380px) minmax(0,1fr);gap:16
 .hit .s{font-size:14px;color:var(--muted);margin-top:2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .hit.pin{border-left:4px solid var(--ok)}
 .hit.akut{border-left:4px solid var(--danger)}
+.sagen{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:12px;padding:12px 14px 10px;margin:10px 0 12px}
+.sagen .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:800;margin-bottom:4px}
+.sagen p{margin:0 0 8px;font-size:19px;line-height:1.5;color:var(--ink)}
+.btn.small{font-size:12px;padding:4px 10px}
 .badge{display:inline-block;background:var(--danger);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;padding:1px 7px;border-radius:999px;vertical-align:middle}
 .chip.akut{border-color:var(--danger);color:var(--danger)}.chip.akut.on{background:var(--danger);color:#fff}
 .empty{color:var(--muted);padding:20px 8px}
@@ -118,8 +122,109 @@ form.edit textarea{min-height:280px;font-family:ui-monospace,Menlo,monospace;fon
 
 <script>
 /* ---------- Auslieferungswissen (Seed) ---------- */
-const SEED_VERSION = 3;
+const SEED_VERSION = 4;
 const KATS = ["Telefon","Papiere","Kosten","Ablauf & Fristen","Bestattungsarten","Friedhöfe","Ausland","Recht","Geld & Rente","Sonderfälle","Verkauf","Tipps","Nach der Bestattung","Sätze"];
+const SAGEN = {
+"tel-erstes-telefonat": "Ich bin für Sie da. Damit ich alles richtig in die Wege leiten kann, stelle ich Ihnen jetzt ein paar kurze Fragen: Wo befindet sich die verstorbene Person, liegt schon eine Todesbescheinigung vor, und unter welcher Nummer erreiche ich Sie am besten?",
+"tel-zuhause-verstorben": "Als Erstes rufen Sie bitte den Hausarzt oder den ärztlichen Bereitschaftsdienst unter 116 117 an. Der Arzt stellt die Todesbescheinigung aus, die brauchen wir für die Abholung. Sobald sie da ist, rufen Sie mich an, dann kommen wir, auch nachts. Bis dahin haben Sie Zeit, sich in Ruhe zu verabschieden.",
+"tel-krankenhaus-heim": "Im Krankenhaus oder im Heim ist alles Wichtige schon in guten Händen: Der Arzt dort stellt die Todesbescheinigung aus, und Ihr Angehöriger wird gut aufbewahrt. Es eilt nichts. Wir übernehmen die Abholung und stimmen uns direkt mit dem Haus ab, Sie müssen dort nichts mehr organisieren.",
+"pap-angehoerige": "Für die Abholung brauchen wir nur die Todesbescheinigung, die der Arzt ausgestellt hat. Zum Beratungsgespräch legen Sie bitte den Personalausweis und, soweit vorhanden, die Geburtsurkunde, die Heiratsurkunde oder das Scheidungsurteil bereit, dazu die Versichertenkarte und die Rentennummer. Wenn etwas fehlt, besorgen wir es.",
+"pap-wir-besorgen": "Um die Behördengänge kümmern wir uns komplett: Wir melden den Sterbefall beim Standesamt, besorgen die Sterbeurkunden, beantragen die Einäscherung und melden bei Krankenkasse und Rentenversicherung ab. Sie müssen zu keinem Amt gehen.",
+"ko-feuer": "Unsere Leistung für eine Feuerbestattung kostet 1.938 € als Festpreis. Dazu kommen die Gebühren von Krematorium, Friedhof und Standesamt, die wir ohne Aufschlag weiterreichen, je nach Grab zwischen etwa 700 und 2.300 €. Ein stiller Abschied mit Urnenreihengrab liegt damit bei rund 4.300 €, das schreibe ich Ihnen heute noch Position für Position auf.",
+"ko-erde": "Für eine Erdbestattung kostet unsere Leistung 2.446 € einschließlich Vollholzsarg. Die Friedhofsgebühren für Grab und Beisetzung kommen dazu, bei einem Reihengrab rund 2.400 €. Mit Trauerfeier liegen Sie insgesamt bei etwa 5.700 bis 6.000 €, das rechne ich Ihnen gern genau durch.",
+"ko-see": "Bei einer Seebestattung bleibt unser Festpreis von 1.938 €. Dazu kommen die Einäscherung mit Gebühren von rund 700 € und die Reederei ab etwa 1.500 €, je nach Hafen und ob Sie mitfahren möchten. Ein Grab und die Grabpflege entfallen dafür ganz.",
+"ko-gebuehren-2026": "Die Gebühren legen nicht wir fest, sondern die Hamburger Friedhöfe und das Krematorium: Die Einäscherung kostet 399 €, die zweite Leichenschau 70 €, die Urnenbeisetzung 315 € und ein Urnenreihengrab 1.260 €. Wir reichen diese Beträge eins zu eins weiter, Sie bekommen die Belege dazu.",
+"ko-trauerfeier": "Die Trauerfeier organisieren wir für 390 €, darin sind Planung, Dekoration, Musik und unsere Begleitung am Tag enthalten. Die Kapelle auf dem Friedhof kostet montags bis freitags 315 € Gebühr. Ein Trauerredner kommt auf Wunsch ab etwa 750 € dazu.",
+"ko-sozial": "Wenn das Geld nicht reicht, übernimmt unter bestimmten Voraussetzungen das Sozialamt die Kosten einer einfachen Bestattung. Den Antrag stellen Sie beim Grundsicherungsamt Ihres Bezirks, am besten bevor wir beauftragt werden. Wir helfen Ihnen beim Antrag und stellen den Kostenvoranschlag so aus, wie das Amt ihn braucht.",
+"ab-zeitplan": "Nach Ihrem Anruf holen wir Ihren Angehörigen innerhalb weniger Stunden ab. In den ersten zwei Tagen besprechen wir alles in Ruhe, dann kümmern wir uns um Standesamt und Krematorium. Mit der Beisetzung rechnen Sie bitte in zwei bis drei Wochen, den genauen Termin stimmen wir mit Ihnen und dem Friedhof ab.",
+"ab-fristen": "In Hamburg muss eine verstorbene Person spätestens 36 Stunden nach dem Tod in eine Kühlung gebracht werden, und der Sterbefall muss bis zum dritten Werktag beim Standesamt gemeldet sein. Beides erledigen wir. Für die Beisetzung selbst bleibt genug Zeit, die Fristen halten wir im Hintergrund ein.",
+"ab-abschied": "Selbstverständlich können Sie sich noch einmal verabschieden. Wir richten Ihren Angehörigen würdevoll her und vereinbaren einen Termin in unserem Abschiedsraum, so lange Sie möchten. Sagen Sie mir einfach, wann es Ihnen passt.",
+"ba-anonym": "Eine anonyme Beisetzung ist möglich, die Urne wird dann ohne Namen auf einem Gemeinschaftsfeld beigesetzt, das Grab kostet in Hamburg 1.400 €. Günstiger ist das unbekannte Feld in Öjendorf mit 308 € plus 100 € für die Beisetzung. Dort gibt es eine zentrale Gedenkstätte, an der Sie Blumen ablegen können.",
+"ba-urne-zuhause": "In Deutschland gilt der Friedhofszwang: Die Urne darf nicht mit nach Hause genommen und die Asche nicht verstreut werden. Was geht, ist eine Seebestattung, ein Baumgrab im Friedwald oder ein kleiner Teil der Asche in einem Erinnerungsschmuck, wenn das Krematorium das zulässt. Darüber beraten wir Sie gern.",
+"ba-see": "Bei der Seebestattung wird die Asche in einer wasserlöslichen Urne von einem Schiff aus der Nord- oder Ostsee übergeben, auf Wunsch mit Ihnen an Bord. Sie bekommen danach eine Seekarte mit der genauen Position. Ein Grab und Grabpflege entfallen.",
+"ba-baum": "Eine Baumbestattung ist in einem Friedwald oder Ruheforst möglich, auch in der Nähe von Hamburg. Die Urne wird biologisch abbaubar an den Wurzeln eines Baumes beigesetzt, eine kleine Namenstafel ist erlaubt, Grabpflege gibt es nicht. Die Grabstätte kostet je nach Baum zwischen etwa 500 und 1.500 €.",
+"ba-muslim": "Wir richten uns nach den islamischen Vorschriften: rituelle Waschung durch die Gemeinde oder in einem Waschraum, Leichentuch, Beisetzung so schnell wie möglich und nach Mekka ausgerichtet. In Hamburg gibt es muslimische Grabfelder in Öjendorf und Ohlsdorf, eine Beisetzung ohne Sarg ist dort erlaubt.",
+"ba-sonstige": "Beim Reihengrab bekommen Sie eine Grabstelle für die Ruhezeit zugeteilt, beim Wahlgrab suchen Sie die Lage aus und können verlängern. Das Kolumbarium ist eine Urnenwand ohne Pflege. Eine Körperspende an die Universität muss die verstorbene Person zu Lebzeiten selbst verfügt haben.",
+"fh-ohlsdorf": "Ohlsdorf ist der größte Parkfriedhof der Welt, mit allen Grabarten, Kapellen und guter Anbindung. Die Gebühren sind die Hamburger Sätze: Urnenreihengrab 1.260 €, Beisetzung 315 €, Kapelle 315 €. Wir organisieren dort alles für Sie.",
+"fh-oejendorf": "Öjendorf liegt bei Billstedt, dort ist auch das Hamburger Krematorium. Die Gebühren sind dieselben wie in Ohlsdorf, dazu gibt es das unbekannte Feld als günstigste Grabstätte Hamburgs und muslimische Grabfelder.",
+"fh-kirchlich": "Kirchliche Friedhöfe sind oft deutlich günstiger als die städtischen, ein Urnenreihengrab kostet dort teils nur die Hälfte. Welcher Friedhof in Ihrer Nähe infrage kommt und was er verlangt, schaue ich Ihnen gern nach.",
+"fh-sproetze": "Sprötze bei Buchholz ist ein kleiner, ruhiger Friedhof in Niedersachsen mit eigener Gebührenordnung. Wenn Sie dort beisetzen möchten, übernehmen wir die Überführung und die Abstimmung mit der Friedhofsverwaltung.",
+"fh-steckbrief": "Zu jedem Friedhof kann ich Ihnen Lage, Grabarten, Gebühren und Ansprechpartner nennen. Sagen Sie mir, welcher Friedhof infrage kommt, dann habe ich die Zahlen für Sie.",
+"re-pflicht": "Zur Bestattung verpflichtet sind in dieser Reihenfolge Ehepartner, Kinder, Eltern und Geschwister. Die Kosten trägt grundsätzlich der Erbe. Wer die Bestattung beauftragt, ist unser Vertragspartner, das klären wir im Beratungsgespräch in Ruhe.",
+"re-gesetz": "Das Hamburger Bestattungsgesetz regelt Fristen, Leichenschau, Friedhofspflicht und Einäscherung. Für Sie heißt das: Alles läuft über uns, und für jeden Wunsch gibt es einen geregelten Weg. Was nicht erlaubt ist, sage ich Ihnen offen.",
+"re-grenzen": "Zu Erbrecht, Steuern oder Versicherungsfragen darf ich Sie nicht rechtlich beraten. Ich kann Ihnen aber sagen, worauf Sie achten sollten und an wen Sie sich wenden können.",
+"ge-rente": "Nach dem Tod eines Ehepartners zahlt die Rentenversicherung drei Monate die volle Rente weiter, das sogenannte Sterbevierteljahr. Den Vorschuss beantragen Sie innerhalb von 30 Tagen beim Rentenservice der Post. Die Unterlagen dafür bereiten wir vor.",
+"ge-sterbegeld": "Die Krankenkasse zahlt kein Sterbegeld mehr. Prüfen Sie bitte Lebens- und Sterbegeldversicherungen, Betriebsrenten und Gewerkschaftsmitgliedschaften, dort gibt es oft Leistungen, die innerhalb weniger Tage gemeldet werden müssen. Wir helfen Ihnen beim Ausfüllen.",
+"so-rechtsmedizin": "Wenn die Polizei beteiligt ist, entscheidet die Staatsanwaltschaft, wann Ihr Angehöriger freigegeben wird. Darauf haben wir keinen Einfluss, es dauert meist einige Tage. Ich frage täglich nach und melde mich sofort bei Ihnen. Bis dahin planen wir bitte noch keinen festen Termin.",
+"so-ausland": "Überführungen ins Ausland und aus dem Ausland organisieren wir komplett: Leichenpass, Konsulat, Zinksarg oder Urnenversand und den Transport. Je nach Land dauert das eine bis drei Wochen. Nennen Sie mir das Zielland, dann kann ich Ihnen Weg und Kosten genau sagen.",
+"so-kinder": "Für den Abschied von einem Kind nehmen wir uns besonders viel Zeit, und Sie bestimmen das Tempo. Auch fehlgeborene Kinder dürfen bestattet werden, auch wenn keine Pflicht besteht. Die Friedhöfe haben eigene Felder für Sternenkinder, die Gebühren sind sehr niedrig.",
+"so-uebergroesse": "Sagen Sie mir bitte offen, wenn es Besonderheiten gibt, etwa ein hohes Gewicht, eine ansteckende Krankheit oder einen Herzschrittmacher. Das ist alles kein Problem, wir müssen es nur vorher wissen, um Helfer, Sarg und Krematorium richtig zu planen.",
+"na-abmeldungen": "Nach der Beisetzung müssen Krankenkasse, Rentenversicherung, Bank, Versicherungen, Vermieter, Strom und Telefon informiert werden. Die wichtigsten Abmeldungen übernehmen wir, für die übrigen bekommen Sie von uns eine Liste und genügend Sterbeurkunden.",
+"na-nachlass": "Zu Wohnung und Erbe darf ich Sie nicht rechtlich beraten, aber ein Hinweis: Der Mietvertrag läuft weiter und kann innerhalb eines Monats gekündigt werden, und für eine Erbausschlagung haben Sie sechs Wochen Zeit ab Kenntnis. Für alles Weitere sind das Nachlassgericht oder ein Anwalt zuständig.",
+"sa-sofort": "Es tut mir sehr leid. Sie müssen jetzt nichts entscheiden und nichts allein regeln. Ich bin da, und wir gehen das Schritt für Schritt gemeinsam durch.",
+"sa-unterschied": "Bei uns haben Sie einen festen Ansprechpartner vom ersten Anruf bis zur Beisetzung, am Telefon bin ich selbst. Unsere Preise sind fest und stehen auf unserer Website, die Gebühren reichen wir ohne Aufschlag weiter.",
+"ba-formen-deutschland": "In Deutschland sind Erdbestattung, Feuerbestattung mit Urnengrab, See- und Baumbestattung erlaubt, in Schleswig-Holstein inzwischen auch die Reerdigung. Nicht erlaubt sind die Urne zu Hause und das Verstreuen der Asche. Innerhalb dieses Rahmens ist fast jeder Wunsch möglich.",
+"ba-reerdigung": "Die Reerdigung ist ein neues Verfahren, bei dem der Körper in rund 40 Tagen zu Erde wird, die dann auf einem Friedhof beigesetzt wird. Angeboten wird sie bisher in Schleswig-Holstein, die Kosten liegen bei rund 3.000 € zuzüglich Grab. Wenn Sie das interessiert, kläre ich die aktuellen Bedingungen.",
+"ba-erdbestattung-details": "Bei der Erdbestattung wird Ihr Angehöriger im Vollholzsarg beigesetzt, die Ruhezeit auf Hamburger Friedhöfen beträgt 25 Jahre. Die Beisetzung ist meist ein bis zwei Wochen nach dem Tod, mit Trauerfeier in der Kapelle und Begleitung zum Grab, wenn Sie das wünschen.",
+"ba-krematorium-ablauf": "Im Krematorium wird jede verstorbene Person einzeln eingeäschert, mit einem nummerierten Schamottstein, sodass eine Verwechslung ausgeschlossen ist. Vorher findet die gesetzlich vorgeschriebene zweite Leichenschau statt. Die Urne ist etwa eine Woche nach der Einlieferung bereit.",
+"ba-urnenarten": "Die Schmuckurne gibt es bei uns ab 75 €, in Holz, Keramik oder Metall, für See- und Baumbestattungen aus biologisch abbaubarem Material. Ich zeige Ihnen die Auswahl gern im Katalog, Sie entscheiden in Ruhe.",
+"le-versorgung": "Die hygienische Versorgung gehört zu unserer Leistung: Wir waschen, kleiden an und richten Ihren Angehörigen würdevoll her, auf Wunsch in eigener Kleidung. Bis zur Beisetzung ist er gekühlt untergebracht. Eine Einbalsamierung ist nur bei Überführungen ins Ausland nötig.",
+"le-ueberfuehrung-inland": "Überführungen innerhalb Deutschlands übernehmen wir selbst, Hamburg ist in unserem Festpreis enthalten. Längere Strecken rechnen wir nach Kilometern ab, etwa 1,50 bis 2,50 € je Kilometer. Oft ist es günstiger, vor Ort einäschern zu lassen und die Urne zu holen.",
+"ba-trauerfeier-formen": "Die Trauerfeier kann in der Friedhofskapelle, am Grab, in der Kirche oder an einem Ort Ihrer Wahl stattfinden, mit Musik, Ansprache und Blumen, so persönlich wie Sie möchten. Wir planen sie gemeinsam mit Ihnen und sind am Tag an Ihrer Seite.",
+"ba-grabarten": "Beim Reihengrab wird die Grabstelle zugeteilt und gilt für die Ruhezeit von 25 Jahren. Beim Wahlgrab wählen Sie die Lage und können verlängern, es kostet entsprechend mehr. Rasen- und Baumgräber sind pflegefrei. Ich erkläre Ihnen die Unterschiede gern am Beispiel Ihres Friedhofs.",
+"ko-grabpflege": "Die Grabpflege übernimmt die Familie oder eine Friedhofsgärtnerei, ab etwa 300 € im Jahr. Mit einem Dauergrabpflegevertrag ist sie für die ganze Ruhezeit geregelt. Pflegefrei sind Rasengrab, Baumgrab und Seebestattung.",
+"ko-grabmal": "Ein Grabstein mit Inschrift kostet beim Steinmetz ab etwa 1.500 €. Bei Erdgräbern darf er erst nach etwa sechs Monaten gesetzt werden, wenn sich die Erde gesetzt hat. Bis dahin reicht ein Holzkreuz oder ein Namensschild.",
+"ko-vorsorge": "Mit einer Bestattungsvorsorge legen Sie fest, wie Ihr Abschied aussehen soll, und sichern das Geld über ein Treuhandkonto oder eine Sterbegeldversicherung. Dieses Geld ist vor dem Sozialamt geschützt. Die Beratung bei uns ist kostenlos und unverbindlich.",
+"ko-deutschland-schnitt": "Eine Bestattung kostet in Deutschland im Schnitt rund 8.000 € mit allem, von der Anzeige bis zum Grabstein. In Hamburg liegt ein stiller Abschied mit Feuerbestattung bei etwa 4.300 €, eine Erdbestattung mit Feier bei rund 6.000 €. Der große Unterschied entsteht durch Grab und Trauerfeier.",
+"ko-angebot-vergleichen": "Vergleichen Sie Angebote gern und achten Sie dabei auf zwei Dinge: Sind alle Gebühren von Krematorium und Friedhof enthalten, und sind Abholung, Versorgung und Urkunden dabei? Wir listen beides getrennt auf, dann ist der Vergleich einfach.",
+"re-bundeslaender": "Das Bestattungsrecht ist Ländersache, Fristen und Möglichkeiten unterscheiden sich. Wenn der Sterbeort oder der Friedhof in einem anderen Bundesland liegt, kenne ich die Regeln dort und stimme alles ab, Sie müssen sich darum nicht kümmern.",
+"re-totenschein": "Die Todesbescheinigung stellt der Arzt aus, sie ist die Grundlage für alles Weitere. Die Sterbeurkunde stellt das Standesamt aus, die brauchen Sie für Bank, Versicherungen und Rente. Beides besorgen wir, die erste Urkunde kostet 19,50 €, jede weitere 8,50 €.",
+"re-obduktion": "Eine Obduktion ordnet die Staatsanwaltschaft an, wenn die Todesursache ungeklärt ist, oder die Klinik erbittet sie mit Ihrer Zustimmung. Für den Abschied ändert sich dadurch nichts, Ihr Angehöriger wird anschließend würdevoll hergerichtet. Nur der Zeitplan verschiebt sich um einige Tage.",
+"re-organspende-koerper": "Nach einer Organspende ist ein normaler Abschied und jede Bestattungsform möglich. Eine Körperspende an die Anatomie muss die verstorbene Person selbst zu Lebzeiten vereinbart haben, dann übernimmt das Institut die Überführung.",
+"re-sonderurlaub": "Für den Todesfall eines nahen Angehörigen stehen Arbeitnehmern in der Regel ein bis drei Tage Sonderurlaub zu, je nach Tarif- oder Arbeitsvertrag. Eine Bescheinigung über den Sterbefall stellen wir Ihnen für den Arbeitgeber gern aus.",
+"re-erbe-vollmacht": "Eine Erbausschlagung müssen Sie innerhalb von sechs Wochen beim Nachlassgericht erklären, wenn Schulden zu befürchten sind. Eine Vollmacht über den Tod hinaus gilt weiter. Für alles Weitere empfehle ich das Nachlassgericht oder einen Anwalt, rechtlich beraten darf ich dazu nicht.",
+"re-religionen": "Wir richten uns nach den Regeln Ihrer Religion, ob katholisch, evangelisch, orthodox, muslimisch, jüdisch oder buddhistisch, und stimmen uns mit Ihrer Gemeinde ab. Sagen Sie mir, was Ihnen wichtig ist, dann planen wir danach.",
+"ab-24-stunden": "In den ersten 24 Stunden müssen Sie nur drei Dinge tun: den Arzt für die Todesbescheinigung rufen, uns anrufen und die Papiere zusammensuchen. Alles andere hat Zeit, und um alles andere kümmern wir uns.",
+"so-trauerhilfe": "Wenn Sie jemanden zum Reden brauchen: Die Telefonseelsorge ist rund um die Uhr unter 0800 111 0 111 erreichbar, kostenlos und anonym. In Hamburg gibt es Trauergruppen und Beratungsstellen, die Adressen gebe ich Ihnen gern mit.",
+"so-ausland-sarg": "Für eine Überführung im Sarg ins Ausland brauchen wir einen Leichenpass vom Bezirksamt, eine internationale Sterbeurkunde, einen Zinksarg und je nach Land die Genehmigung des Konsulats. Das dauert in der Regel eine Woche, die Kosten liegen je nach Land zwischen 2.500 und 6.000 €.",
+"le-grundleistung": "In unserem Festpreis sind enthalten: Beratung, Abholung in Hamburg rund um die Uhr, hygienische Versorgung und Einkleiden, Sarg mit Ausstattung, Überführung zum Krematorium oder Friedhof, alle Behördengänge und Urkunden sowie die Organisation der Beisetzung. Dazu kommen nur die Gebühren und Ihre persönlichen Wünsche.",
+"le-mitgaben": "Sie können Ihrem Angehörigen eigene Kleidung, Briefe, Fotos oder kleine Erinnerungsstücke mitgeben, bei der Einäscherung alles, was brennbar ist. Nicht erlaubt sind Glas, Metall und Batterien. Bringen Sie die Sachen einfach zum Gespräch mit.",
+"ak-sofortcheck": "Ich bin für Sie da. Sagen Sie mir bitte zuerst: Wo befindet sich die verstorbene Person, war schon ein Arzt da, und unter welcher Nummer erreiche ich Sie? Dann sage ich Ihnen genau, was als Nächstes passiert.",
+"ak-zeitraeume": "Normal sind zwei bis drei Wochen bis zur Beisetzung. Die Sterbeurkunden dauern etwa eine Woche, die Einäscherung ebenfalls. Wenn die Staatsanwaltschaft beteiligt ist, sage ich es Ihnen sofort, dann liegt die Zeit nicht in unserer Hand.",
+"ak-infektion": "Danke, dass Sie mir das sagen, das ist wichtig für die Abholung. Wir treffen die nötigen Schutzmaßnahmen, für Sie ändert sich wenig: Ein Abschied am Sarg ist in den meisten Fällen weiterhin möglich, nur das Berühren nicht. Ich kläre mit dem Gesundheitsamt, was genau erlaubt ist.",
+"ak-nicht-natuerlich": "Wenn die Polizei beteiligt ist, muss die Staatsanwaltschaft Ihren Angehörigen zunächst freigeben. Das dauert meist einige Tage, manchmal länger, und liegt nicht in unserer Hand. Ich kümmere mich darum, frage täglich nach und melde mich sofort, sobald wir abholen dürfen.",
+"ak-leichenfund": "In dieser Situation sind Polizei und Rechtsmedizin zuständig, wir holen ab, sobald die Freigabe da ist. Ein offener Abschied ist leider nicht möglich. Für die Wohnung vermitteln wir eine Spezialreinigung, bitte machen Sie das nicht selbst.",
+"ak-kind": "Es tut mir unendlich leid. Nehmen Sie sich alle Zeit, die Sie brauchen, es gibt keine Eile und keine Vorschrift, die Sie drängt. Sie dürfen Ihr Kind sehen, halten und begleiten, so lange Sie möchten. Alles Weitere besprechen wir, wenn Sie so weit sind.",
+"ak-uebergroesse": "Ich frage das nur, damit wir mit genügend Helfern und dem passenden Sarg kommen: Wissen Sie ungefähr, wie groß und wie schwer Ihr Angehöriger war? Das ist alles machbar, wir müssen es nur vorher wissen.",
+"ak-kein-angehoeriger": "Als Betreuer endet Ihre Vollmacht mit dem Tod, Sie dürfen die Bestattung nicht beauftragen, aber Sie können uns Angehörige nennen oder das Bezirksamt informieren. Gibt es einen Vorsorgevertrag, können wir auf dieser Grundlage tätig werden. Ich kläre das für Sie.",
+"ak-tod-unterwegs": "Wenn jemand unterwegs verstirbt, sind zuerst Polizei oder Notarzt vor Ort zuständig. Wir übernehmen danach die Überführung nach Hamburg, auch aus einem anderen Bundesland, und alle Formalitäten am Sterbeort. Prüfen Sie bitte, ob eine Reiseversicherung besteht, die zahlt oft die Rückführung.",
+"ak-organe-implantate": "Einen Herzschrittmacher oder eine Insulinpumpe entfernen wir vor der Einäscherung, das ist Vorschrift und kostet eine kleine Gebühr. Künstliche Gelenke bleiben. Nach einer Organspende ist ein offener Abschied ganz normal möglich.",
+"au-eu-allgemein": "Innerhalb der EU ist die Urne der einfache Weg: Einäscherung in Hamburg, internationale Sterbeurkunde, Versand durch das Krematorium für 106 €. Eine Überführung im Sarg braucht Leichenpass, Zinksarg und meist das Konsulat und kostet 2.500 bis 6.000 €. Beides organisieren wir.",
+"au-nicht-eu": "Außerhalb der EU läuft die Überführung im Sarg über Konsulat, Einbalsamierung, Zinksarg und Luftfracht, das dauert ein bis drei Wochen und kostet meist 4.000 bis 10.000 €. Religiöse Gemeinden haben dafür oft Fonds. Die Urne per Versand ist deutlich günstiger, wenn das für Sie infrage kommt.",
+"au-tuerkei": "Für eine Überführung in die Türkei fragen wir zuerst nach einem Bestattungsfonds, etwa bei DITIB, der übernimmt oft alles. Ohne Fonds organisieren wir Konsulat, Zinksarg und Flug, das dauert drei bis sieben Tage und kostet zwischen 3.500 und 6.000 €.",
+"au-polen": "Nach Polen überführen wir meist im Sarg per Fahrzeug, mit Leichenpass und der Genehmigung des polnischen Konsulats in Hamburg. Das dauert vier bis acht Tage und kostet etwa 1.500 bis 2.500 € für den Transport. Als Urne ist es günstiger, der Versand durch das Krematorium kostet 106 €.",
+"au-balkan": "Eine Urne nach Kroatien geht ohne Leichenpass, das Krematorium verschickt sie für 106 €. Für Serbien, Bosnien oder Kosovo fragen wir vorher beim Konsulat nach, dort ist teils eine Bescheinigung nötig. Im Sarg dauert es vier bis zehn Tage und kostet 2.500 bis 4.500 €.",
+"au-osteuropa": "Nach Russland, Belarus und in die Ukraine sind Überführungen derzeit nur eingeschränkt und mit langen Wartezeiten möglich. Ich kläre mit dem Konsulat und Spezialanbietern, was aktuell geht, und sage Ihnen ehrlich, was es kostet und wie lange es dauert.",
+"au-afrika-nahost": "Überführungen nach Westafrika oder in den Nahen Osten laufen über Flug, Einbalsamierung und das Konsulat, sie dauern zwei bis vier Wochen und kosten 4.000 bis 9.000 €. Viele Gemeinden sammeln dafür. Alternativ ist eine islamische Beisetzung hier in Hamburg möglich.",
+"au-suedeuropa": "Nach Italien, Spanien, Portugal oder Griechenland ist die Urne der einfache Weg, der Versand kostet 106 €, der Friedhof dort braucht die Einäscherungsbescheinigung. Im Sarg brauchen wir Leichenpass, Zinksarg und die Bescheinigung des Konsulats, das dauert ein bis zwei Wochen.",
+"au-uk-usa": "Nach Großbritannien, in die USA oder nach Kanada reist die Urne am einfachsten im Handgepäck oder per Versand für 161 €, mit englischen Urkunden. Eine Überführung im Sarg verlangt Einbalsamierung und Luftfracht und kostet 7.000 bis 12.000 €.",
+"au-rueckfuehrung": "Wenn jemand im Ausland verstirbt, meldet sich die deutsche Botschaft bei Ihnen, und ein Bestatter vor Ort versorgt. Wir koordinieren die Rückführung nach Hamburg. Bitte unterschreiben Sie vor Ort nichts, bevor wir gesprochen haben, und prüfen Sie Reise- und Kreditkartenversicherung, die zahlen das oft komplett.",
+"au-konsulate": "Welches Konsulat zuständig ist und was es verlangt, kläre ich für Sie. Die türkische, polnische und kroatische Vertretung sitzen in Hamburg, dort kümmern wir uns um Termin und Unterlagen.",
+"au-urne-handgepaeck": "Die Urne dürfen Sie im Flugzeug mitnehmen, im Handgepäck, in einer Urne aus Holz oder Pappe, die durchleuchtet werden kann. Dazu brauchen Sie die Sterbeurkunde und die Einäscherungsbescheinigung, die bereiten wir vor. Melden Sie es bitte vorher bei der Airline an.",
+"so-sozialbestattung-hamburg": "Wenn das Geld für die Bestattung nicht reicht, kann das Sozialamt die Kosten übernehmen. Zuständig ist das Grundsicherungsamt des Bezirks, in dem die verstorbene Person gewohnt hat, und der Antrag sollte vor dem Auftrag gestellt werden. Sie brauchen die Sterbeurkunde, Kontoauszüge der letzten drei Monate und Einkommensnachweise. Wir stellen den Kostenvoranschlag so aus, wie das Amt ihn braucht, und begleiten Sie beim Antrag.",
+"so-heim-klinik-kosten": "Der Heimvertrag endet mit dem Sterbetag, danach darf das Heim nichts mehr berechnen. Das Krankenhaus berechnet die Aufbewahrung, meist 60 bis 150 €. Der Mietvertrag läuft weiter und kann von den Erben innerhalb eines Monats mit drei Monaten Frist gekündigt werden.",
+"vk-auftrag": "Ich schlage vor, wir setzen uns morgen zusammen, bei Ihnen zu Hause oder bei uns, und gehen alles in Ruhe durch. Sie bekommen alles schriftlich, bevor Sie etwas unterschreiben. Bis dahin ist Ihr Angehöriger bei uns gut aufgehoben, und es entstehen keine zusätzlichen Kosten.",
+"vk-einwaende": "Vergleichen Sie gern, ich sage Ihnen sogar, worauf Sie achten müssen: Sind Krematorium, Leichenschau, Kühlung, Abholung von zu Hause und die Urkunden enthalten? Bei uns steht jede Position einzeln im Angebot, dann sehen Sie den Unterschied sofort.",
+"vk-nachfassen": "Ich rufe Sie morgen noch einmal an, dann können Sie in Ruhe Fragen zum Angebot stellen. Nach der Beisetzung melde ich mich in ein paar Wochen, ob noch etwas offen ist.",
+"ti-geldquellen": "Bevor Sie sich Sorgen um die Kosten machen, prüfen wir gemeinsam, ob eine Sterbegeldversicherung, eine Lebensversicherung, die Berufsgenossenschaft bei einem Arbeitsunfall, eine Gewerkschaft oder bei Beamten die Beihilfe zahlt. Das ist häufiger der Fall, als man denkt.",
+"ti-sparen": "Es gibt seriöse Wege zu sparen: ein kirchlicher Friedhof statt des städtischen, das unbekannte Feld in Öjendorf, die Feier am Werktag statt am Samstag oder die Trauerfeier am Grab statt in der Kapelle. Sagen Sie mir Ihr Budget, dann baue ich das Angebot darum.",
+"ti-nachlass-praxis": "Unsere Rechnung kann in der Regel direkt vom Konto der verstorbenen Person bezahlt werden, auch ohne Erbschein, weil Bestattungskosten Nachlassverbindlichkeiten sind. Sie bringen Rechnung und Sterbeurkunde zur Bank, das reicht meist.",
+"ti-rechte": "Sie dürfen mehr, als viele wissen: sich zu Hause verabschieden, beim Ankleiden helfen, die Urne selbst tragen, die Trauerfeier an einem Ort Ihrer Wahl halten. Sagen Sie mir, was Ihnen wichtig ist, in fast allen Fällen lässt sich das umsetzen.",
+"ti-fehler": "Damit nichts schiefgeht, drei Dinge: Bestellen Sie genügend Sterbeurkunden gleich am Anfang, melden Sie Versicherungen innerhalb weniger Tage, und legen Sie in der Familie fest, wer entscheidet. Um den Rest kümmern wir uns.",
+"pa-nach-fall": "Welche Papiere wir brauchen, hängt vom Weg ab: Für die Abholung reicht die Todesbescheinigung, für das Standesamt kommen Ausweis und Urkunden dazu, für die Einäscherung Ihre Willenserklärung, fürs Ausland eine internationale Sterbeurkunde. Ich sage Ihnen genau, was in Ihrem Fall nötig ist.",
+"pa-urkunden-besorgen": "Wenn eine Geburts- oder Heiratsurkunde fehlt, besorgen wir sie beim zuständigen Standesamt. Das dauert ein bis drei Wochen und hält die Beisetzung nicht auf, Sie müssen dafür nichts tun.",
+"ko-preistransparenz": "Unsere Leistung kostet als Festpreis 1.938 €. Dazu kommen die Gebühren von Friedhof, Krematorium und Standesamt, die reiche ich ohne Aufschlag weiter, je nach Grab 700 bis 2.300 €. Zusammen landen Sie bei etwa 3.100 bis 4.300 €, das schreibe ich Ihnen heute noch auf, Position für Position."
+};
 const AKUT_ALT = ["tel-zuhause-verstorben","tel-krankenhaus-heim","ab-24-stunden","so-rechtsmedizin","so-ausland","pap-angehoerige","ab-fristen"];
 const SEED = [
 {id:"tel-erstes-telefonat",kat:"Telefon",titel:"Das erste Telefonat: die sieben Fragen",stich:"anruf gespräch leitfaden fragen reihenfolge einstieg erstkontakt",inhalt:`**Erst zuhören, dann fragen.** Nach dem ersten Satz des Anrufers: „Das tut mir leid. Ich helfe Ihnen, wir gehen das jetzt Schritt für Schritt durch.“
@@ -892,11 +997,11 @@ function load(){
   let s=null;
   try{ s = JSON.parse(localStorage.getItem(KEY)||"null"); }catch(e){ s=null; }
   if(!s || !Array.isArray(s.entries)){
-    s = {seedVersion:SEED_VERSION, entries:SEED.map(e=>({...e, seed:true, akut:!!e.akut||AKUT_ALT.includes(e.id), geaendert:Date.now()})), used:{}};
+    s = {seedVersion:SEED_VERSION, entries:SEED.map(e=>({...e, seed:true, akut:!!e.akut||AKUT_ALT.includes(e.id), sagen:SAGEN[e.id]||"", geaendert:Date.now()})), used:{}};
   } else if((s.seedVersion||0) < SEED_VERSION){
     const have = new Set(s.entries.map(e=>e.id));
     SEED.forEach(e=>{ if(!have.has(e.id)) s.entries.push({...e, seed:true, geaendert:Date.now()}); });
-    s.entries.forEach(e=>{ if(AKUT_ALT.includes(e.id)) e.akut=true; });
+    s.entries.forEach(e=>{ if(AKUT_ALT.includes(e.id)) e.akut=true; if(!e.sagen && SAGEN[e.id]) e.sagen=SAGEN[e.id]; });
     s.seedVersion = SEED_VERSION;
   }
   if(!s.used) s.used={};
@@ -909,7 +1014,7 @@ function norm(t){ return (t||"").toLowerCase().replace(/ä/g,"ae").replace(/ö/g
 function tokens(q){ return norm(q).split(/[\s,;]+/).filter(Boolean); }
 function score(e, toks){
   if(!toks.length) return e.akut?(e.id==="ak-sofortcheck"?4:3):1;
-  const t=norm(e.titel), s=norm(e.stich), b=norm(e.inhalt), k=norm(e.kat);
+  const t=norm(e.titel), s=norm(e.stich), b=norm((e.sagen||"")+" "+e.inhalt), k=norm(e.kat);
   let sc=0;
   for(const w of toks){
     let hit=0;
@@ -982,7 +1087,7 @@ function renderChips(){
 }
 function renderList(){
   if(!results.length){ list.innerHTML='<div class="empty">Keine Einträge.</div>'; return; }
-  list.innerHTML = results.map((e,i)=>'<div class="hit'+(i===selIdx?" sel":"")+(pinned.has(e.id)?" pin":"")+(e.akut?" akut":"")+'" data-id="'+esc(e.id)+'"><span class="k">'+(e.akut?'<span class="badge">AKUT</span> ':'')+esc(e.kat)+'</span><b>'+esc(e.titel)+'</b><div class="s">'+esc((e.inhalt||"").replace(/[#*|\-]/g," ").slice(0,160))+'</div></div>').join("");
+  list.innerHTML = results.map((e,i)=>'<div class="hit'+(i===selIdx?" sel":"")+(pinned.has(e.id)?" pin":"")+(e.akut?" akut":"")+'" data-id="'+esc(e.id)+'"><span class="k">'+(e.akut?'<span class="badge">AKUT</span> ':'')+esc(e.kat)+'</span><b>'+esc(e.titel)+'</b><div class="s">'+esc((e.sagen||(e.inhalt||"").replace(/[#*|\-]/g," ")).slice(0,160))+'</div></div>').join("");
   const sel=list.querySelector(".hit.sel"); if(sel) sel.scrollIntoView({block:"nearest"});
 }
 const handy = () => window.matchMedia("(max-width:860px)").matches;
@@ -991,6 +1096,7 @@ function show(e, count=true){
   if(count){ S.used[e.id]=(S.used[e.id]||0)+1; save(); }
   const toks=tokens(q.value);
   view.innerHTML = `<h1>${e.akut?'<span class="badge">AKUT</span> ':''}${esc(e.titel)}</h1><div class="meta">${esc(e.kat)}${e.seed?" · Auslieferung":" · eigener Eintrag"} · geändert ${new Date(e.geaendert||Date.now()).toLocaleDateString("de-DE")}</div>
+  ${e.sagen?`<div class="sagen"><div class="k">So sagen Sie es</div><p>${esc(e.sagen)}</p><button class="btn small" data-act="copysagen">Satz kopieren</button></div>`:""}
   <div class="tools"><button class="btn" data-act="pin">${pinned.has(e.id)?"Gemerkt ✓":"Für dieses Gespräch merken"}</button><button class="btn" data-act="copy">Text kopieren</button><button class="btn" data-act="edit">Bearbeiten</button><button class="btn" data-act="dup">Duplizieren</button><button class="btn danger" data-act="del">Löschen</button></div>
   <div class="body">${md(e.inhalt,toks)}</div>
   <div class="tags">${(e.stich||"").split(/\s+/).filter(Boolean).map(s=>"<span>"+esc(s)+"</span>").join("")}</div>`;
@@ -1005,14 +1111,15 @@ function editForm(e, isNew){
     <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="akut" ${e.akut?"checked":""}> AKUT: muss sofort gewusst werden, steht rot markiert oben</label>
     <label>Kategorie<select name="kat">${KATS.map(k=>'<option'+(k===(e.kat||"Telefon")?" selected":"")+'>'+esc(k)+'</option>').join("")}</select></label>
     <label>Suchwörter, durch Leerzeichen, auch Synonyme und Tippfehler<input name="stich" value="${esc(e.stich||"")}" placeholder="z. B. urne grab tonndorf kirchlich preis"></label>
-    <label>Inhalt<textarea name="inhalt" required placeholder="Zeilen mit - werden Aufzählung, 1. wird Nummerierung, **fett**, Tabellen mit | Spalte | Spalte |">${esc(e.inhalt||"")}</textarea><span class="help">Beträge wie 1.260 € werden automatisch hervorgehoben.</span></label>
+    <label>So sagen Sie es: der fertige Satz zum Vorlesen, ruhig und sachlich<textarea name="sagen" style="min-height:90px" placeholder="z. B. Für die Abholung brauchen wir nur die Todesbescheinigung, die der Arzt ausgestellt hat.">${esc(e.sagen||"")}</textarea></label>
+    <label>Hintergrund, Zahlen, Details<textarea name="inhalt" required placeholder="Zeilen mit - werden Aufzählung, 1. wird Nummerierung, **fett**, Tabellen mit | Spalte | Spalte |">${esc(e.inhalt||"")}</textarea><span class="help">Beträge wie 1.260 € werden automatisch hervorgehoben.</span></label>
     <div class="row"><button class="btn primary" type="submit">Speichern</button><button class="btn" type="button" data-act="cancel">Abbrechen</button></div>
   </form>`;
   const f=document.getElementById("f");
   f.addEventListener("submit", ev=>{
     ev.preventDefault();
     const d=new FormData(f);
-    const obj={ id: e.id || ("e-"+Date.now().toString(36)), titel:d.get("titel").trim(), kat:d.get("kat"), stich:d.get("stich").trim(), inhalt:d.get("inhalt").trim(), akut: !!d.get("akut"), seed: isNew?false:(e.seed||false), geaendert:Date.now() };
+    const obj={ id: e.id || ("e-"+Date.now().toString(36)), titel:d.get("titel").trim(), kat:d.get("kat"), stich:d.get("stich").trim(), inhalt:d.get("inhalt").trim(), sagen:(d.get("sagen")||"").trim(), akut: !!d.get("akut"), seed: isNew?false:(e.seed||false), geaendert:Date.now() };
     if(isNew){ S.entries.unshift(obj); } else { const i=S.entries.findIndex(x=>x.id===e.id); if(i>=0) S.entries[i]=obj; }
     save(); toast("Gespeichert"); q.value=""; activeKat=null; renderChips(); search(); show(obj,false);
   });
@@ -1046,7 +1153,8 @@ view.addEventListener("click", ev=>{
   else if(act==="delyes"){ S.entries=S.entries.filter(x=>x.id!==current.id); pinned.delete(current.id); save(); toast("Gelöscht"); current=null; search(); if(results.length) show(results[0],false); else view.innerHTML='<div class="empty">Gelöscht.</div>'; }
   else if(act==="delno"){ const cf=document.getElementById("cf"); if(cf) cf.remove(); }
   else if(act==="pin"){ if(pinned.has(current.id)) pinned.delete(current.id); else pinned.add(current.id); show(current,false); }
-  else if(act==="copy"){ const txt=current.titel+"\n\n"+current.inhalt; (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast("Kopiert"),()=>{ const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy"); toast("Kopiert");}catch(e){toast("Kopieren nicht möglich");} ta.remove(); }); }
+  else if(act==="copysagen"){ const txt=current.sagen||""; (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast("Satz kopiert"),()=>toast("Kopieren nicht möglich")); }
+  else if(act==="copy"){ const txt=current.titel+"\n\n"+(current.sagen?current.sagen+"\n\n":"")+current.inhalt; (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast("Kopiert"),()=>{ const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy"); toast("Kopiert");}catch(e){toast("Kopieren nicht möglich");} ta.remove(); }); }
 });
 document.getElementById("btnNew").addEventListener("click", ()=>editForm({kat:activeKat||"Telefon"}, true));
 document.getElementById("btnMore").addEventListener("click", ()=>{ const r=document.getElementById("moreRow"); r.hidden=!r.hidden; });
