@@ -8,6 +8,7 @@ WORT="$(head -n1 zugangswort.txt | tr -d '\r\n')"
 HASH="$(printf '%s' "$WORT" | shasum -a 256 | cut -d' ' -f1)"
 sed -i '' -E "s/const ZUGANG_HASH = \"[^\"]*\";/const ZUGANG_HASH = \"$HASH\";/" index.html
 [ -d .git ] || git init -q -b main
+git config user.name >/dev/null 2>&1 || git config user.name "Juno51"; git config user.email >/dev/null 2>&1 || git config user.email "juno51@users.noreply.github.com"
 git add -A
 git commit -q -m "Brügge Wissen $(date +%Y-%m-%d\ %H:%M)" || true
 if ! gh repo view Juno51/wissen >/dev/null 2>&1; then
